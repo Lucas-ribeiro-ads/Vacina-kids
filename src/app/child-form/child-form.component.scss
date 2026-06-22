@@ -1,0 +1,28 @@
+.ion-padding {
+  padding: 14px;
+}
+
+ion-item {
+  margin-bottom: 12px;
+  --background: #FFF6EB;
+  border-radius: 12px;
+  border: 1px solid rgba(171, 194, 112, 0.28);
+}
+
+ion-note {
+  margin-left: 12px;
+  color: #473C33;
+  font-size: 0.88rem;
+}
+
+ion-button {
+  margin-top: 14px;
+  --background: #ABC270;
+  --color: #473C33;
+}
+
+.helper-text {
+  margin: 10px 0 16px;
+  color: #473C33;
+  font-size: 0.9rem;
+}

@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/home">Voltar</ion-button>
+    </ion-buttons>
+    <ion-title>Detalhes da Criança</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" *ngIf="child">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ child.name }}</ion-card-title>
+      <ion-card-subtitle>Idade: {{ child.age }} anos</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <p>{{ child.vaccines.length }} vacinas registradas</p>
+      <p>{{ appliedCount }} aplicadas · {{ pendingCount }} pendentes</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list>
+    <ion-list-header>
+      Histórico vacinal
+    </ion-list-header>
+    <ion-item *ngFor="let vaccine of child.vaccines">
+      <ion-label>
+        <h3>{{ vaccine.name }}</h3>
+        <p>Data: {{ vaccine.datePlanned || 'Não definida' }}</p>
+      </ion-label>
+      <ion-badge slot="end" [color]="vaccine.applied ? 'success' : 'warning'">
+        {{ vaccine.applied ? 'Aplicada' : 'Pendente' }}
+      </ion-badge>
+    </ion-item>
+    <ion-item *ngIf="child.vaccines.length === 0">
+      <ion-label>Nenhuma vacina registrada ainda.</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-button expand="block" routerLink="/children/{{ child.id }}/vaccines/new" color="primary">Adicionar vacina</ion-button>
+  <ion-button expand="block" routerLink="/children/{{ child.id }}/edit" color="secondary">Editar perfil</ion-button>
+  <ion-button expand="block" color="danger" (click)="deleteChild()">Excluir criança</ion-button>
+</ion-content>
+
+<ion-content *ngIf="!child" class="ion-padding">
+  <p>Criança não encontrada.</p>
+  <ion-button routerLink="/home">Voltar</ion-button>
+</ion-content>

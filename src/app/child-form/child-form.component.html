@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/home">Voltar</ion-button>
+    </ion-buttons>
+    <ion-title>{{ editing ? 'Editar Criança' : 'Nova Criança' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <ion-item>
+      <ion-label position="stacked">Nome</ion-label>
+      <ion-input formControlName="name"></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="form.get('name')?.invalid && form.get('name')?.touched">Nome obrigatório</ion-note>
+
+    <ion-item>
+      <ion-label position="stacked">Idade</ion-label>
+      <ion-input type="number" formControlName="age"></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="form.get('age')?.invalid && form.get('age')?.touched">Digite uma idade válida</ion-note>
+
+    <div class="helper-text">
+      Você pode adicionar vacinas ao perfil depois, na tela de detalhe da criança.
+    </div>
+
+    <ion-button expand="block" type="submit">Salvar</ion-button>
+  </form>
+</ion-content>

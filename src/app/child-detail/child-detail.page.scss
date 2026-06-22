@@ -1,0 +1,21 @@
+ion-item {
+  margin-bottom: 10px;
+  --background: #FFF7F1;
+  border-radius: 12px;
+  border: 1px solid rgba(253, 167, 105, 0.28);
+}
+
+ion-card {
+  margin-bottom: 14px;
+  --background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid rgba(171, 194, 112, 0.28);
+  --box-shadow: 0 8px 16px rgba(71, 60, 51, 0.05);
+}
+
+ion-badge {
+  min-width: 80px;
+  text-align: center;
+  --background: #ABC270;
+  color: #ffffff;
+}

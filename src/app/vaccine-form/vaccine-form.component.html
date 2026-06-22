@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/home">Voltar</ion-button>
+    </ion-buttons>
+    <ion-title>Adicionar Vacina</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div *ngIf="child; else noChild">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Vacina para {{ child?.name }}</ion-card-title>
+        <ion-card-subtitle>Idade: {{ child?.age }} anos</ion-card-subtitle>
+      </ion-card-header>
+    </ion-card>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <ion-item>
+        <ion-label position="stacked">Nome da vacina</ion-label>
+        <ion-input formControlName="name"></ion-input>
+      </ion-item>
+      <ion-note color="danger" *ngIf="form.get('name')?.invalid && form.get('name')?.touched">Nome obrigatório</ion-note>
+
+      <ion-item>
+        <ion-label position="stacked">Data planejada</ion-label>
+        <ion-datetime formControlName="datePlanned" presentation="date"></ion-datetime>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Aplicada</ion-label>
+        <ion-checkbox formControlName="applied"></ion-checkbox>
+      </ion-item>
+
+      <ion-button expand="block" type="submit" (click)="submit()" [disabled]="submitting">Salvar vacina</ion-button>
+    </form>
+  </div>
+
+  <ng-template #noChild>
+    <p>Ocorreu um erro: perfil da criança não encontrado.</p>
+    <ion-button expand="block" routerLink="/home">Voltar ao início</ion-button>
+  </ng-template>
+</ion-content>
